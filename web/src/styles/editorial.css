@@ -373,3 +373,79 @@
   min-height: 60vh;
   padding-top: calc(var(--header-h) + 3rem);
 }
+
+.series-page {
+  min-height: 60vh;
+  padding-top: calc(var(--header-h) + 3rem);
+}
+
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+  padding-bottom: 4rem;
+}
+
+.series-card {
+  display: block;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.series-card:hover {
+  border-color: var(--accent);
+}
+
+.series-card img,
+.series-card .card-fallback {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.series-card-copy {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+}
+
+.series-card-copy span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.series-detail {
+  min-height: 70vh;
+  padding-top: calc(var(--header-h) + 3rem);
+  padding-bottom: 4rem;
+}
+
+.series-detail-head {
+  margin-bottom: 2rem;
+}
+
+.series-detail-head h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+}
+
+.episode-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.episode-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.episode-row:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}

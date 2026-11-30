@@ -14,6 +14,7 @@ export default function Header() {
             Dhaka<span>Flix</span>
           </Link>
           <Link href="/watchlist" className="header-watchlist">Watchlist</Link>
+          <Link href="/series" className="header-watchlist">Series</Link>
 
           <Suspense fallback={<nav className="nav" aria-label="Categories" />}>
             <CategoryNav />
