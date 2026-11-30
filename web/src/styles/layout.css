@@ -2,9 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 11, 16, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--surface-2);
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
@@ -16,9 +15,10 @@
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .logo span {
@@ -49,3 +49,23 @@
 }
 .nav a { white-space: nowrap; opacity: 0.8; }
 .nav a:hover { opacity: 1; }
+
+.theme-toggle {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  min-height: 38px;
+  padding: 0 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

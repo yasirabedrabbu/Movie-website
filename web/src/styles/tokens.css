@@ -1,5 +1,5 @@
 :root {
-  /* Colors: amader palette (unchanged) */
+  color-scheme: dark;
   --bg: #0b0b10;
   --surface: #16161f;
   --surface-2: #1f1f2b;
@@ -10,6 +10,9 @@
   --accent-hover: #ff8259;
   --on-accent: #0b0b10;
   --focus: #ffd166;
+  --border: #343443;
+  --border-strong: #5b5b6d;
+  --header-bg: #0b0b10;
 
   /* Shape: Netflix-style tighter corners */
   --radius: 4px;
@@ -30,4 +33,21 @@
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --dur-fast: 0.2s;
   --dur-slow: 0.35s;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f1eb;
+  --surface: #fffdf8;
+  --surface-2: #e8e3da;
+  --surface-3: #d9d2c7;
+  --text: #171719;
+  --text-muted: #625f5a;
+  --accent: #d94d28;
+  --accent-hover: #b83d1e;
+  --on-accent: #fffdf8;
+  --focus: #9c3a20;
+  --border: #c9c1b6;
+  --border-strong: #8f867b;
+  --header-bg: #f4f1eb;
 }

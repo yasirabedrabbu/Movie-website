@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import HeaderSearch from "@/components/HeaderSearch";
 import CategoryNav from "@/components/CategoryNav";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Header() {
   return (
@@ -20,6 +21,7 @@ export default function Header() {
           <Suspense fallback={<div className="header-search" />}>
             <HeaderSearch />
           </Suspense>
+          <ThemeToggle />
         </div>
       </header>
     </>
