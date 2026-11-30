@@ -13,6 +13,7 @@ export default function Header() {
           <Link href="/" className="logo" aria-label="DhakaFlix home">
             Dhaka<span>Flix</span>
           </Link>
+          <Link href="/watchlist" className="header-watchlist">Watchlist</Link>
 
           <Suspense fallback={<nav className="nav" aria-label="Categories" />}>
             <CategoryNav />

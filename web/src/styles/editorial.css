@@ -316,7 +316,7 @@
     flex-basis: 100%;
   }
 
-  .theme-toggle {
+.theme-toggle {
     margin-left: auto;
   }
 
@@ -355,4 +355,21 @@
     gap: 0.8rem;
     padding-block: 2rem;
   }
+}
+
+.header-watchlist {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.header-watchlist:hover {
+  color: var(--accent);
+}
+
+.watchlist-page {
+  min-height: 60vh;
+  padding-top: calc(var(--header-h) + 3rem);
 }
