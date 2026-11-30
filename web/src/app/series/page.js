@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import SeriesCard from "@/components/SeriesCard";
 import { listSeries } from "@/lib/series";
 
+export const instant = false;
+
 export default async function SeriesPage() {
   const { series } = await listSeries();
   return (
