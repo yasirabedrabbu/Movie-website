@@ -17,6 +17,47 @@
   border-bottom-color: var(--border);
 }
 
+.header-inner {
+  min-height: 72px;
+  gap: 1.25rem;
+}
+
+.logo {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  letter-spacing: 0.12em;
+}
+
+.nav {
+  gap: 1.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav a {
+  position: relative;
+  padding-block: 0.6rem;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 .card:hover,
 .card:focus-visible {
   transform: none !important;
@@ -53,7 +94,7 @@
 }
 
 .hero-slider {
-  min-height: min(720px, 78vh);
+  min-height: min(680px, 76vh);
   isolation: isolate;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -78,7 +119,7 @@
 
 .hero-copy {
   max-width: 620px;
-  padding-bottom: 112px;
+  padding-bottom: 96px;
 }
 
 .hero-title {
@@ -109,7 +150,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--surface);
   opacity: 0.66;
   cursor: pointer;
@@ -130,11 +171,43 @@
 .card-overlay {
   background: var(--surface) !important;
   border-top: 1px solid var(--border);
+  min-height: 72px;
 }
 
 .card {
   border: 1px solid var(--border);
   border-radius: 0;
+  background: var(--surface);
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 1rem;
+}
+
+.card-title {
+  font-size: 0.84rem;
+  line-height: 1.25;
+}
+
+.card-meta {
+  font-size: 0.72rem;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.tile {
+  min-height: 150px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tile:hover {
+  border-color: var(--accent);
 }
 
 .card:hover {
@@ -321,7 +394,7 @@
   }
 
   .hero-slider {
-    min-height: 680px;
+    min-height: 620px;
   }
 
   .hero-content {
@@ -334,6 +407,15 @@
 
   .hero-title {
     font-size: clamp(2.5rem, 13vw, 4.8rem);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-thumb-rail {
