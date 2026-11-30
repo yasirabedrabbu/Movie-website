@@ -6,6 +6,7 @@ import BrowseSection from "@/components/BrowseSection";
 import CategoryTiles from "@/components/CategoryTiles";
 import MovieGrid from "@/components/MovieGrid";
 import HomeTabs from "@/components/HomeTabs";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { listMovies, getCategories, getCategoryTiles } from "@/lib/movies";
 import { getMovieMedia } from "@/lib/tmdb";
 
@@ -88,12 +89,12 @@ async function HomeContent({ searchParams }) {
       <HomeTabs active="home" />
 
       <section className="container home-section" aria-labelledby="browse-cats">
-        <h2 id="browse-cats" className="row-title">Browse by category</h2>
+        <SectionHeading id="browse-cats">Browse by category</SectionHeading>
         <CategoryTiles tiles={tiles} />
       </section>
 
       <section className="container home-section" aria-labelledby="recent">
-        <h2 id="recent" className="row-title">Recently added</h2>
+        <SectionHeading id="recent">Recently added</SectionHeading>
         <MovieGrid movies={recent.movies} />
       </section>
     </>

@@ -139,6 +139,23 @@ export default function HeroCarousel({ slides }) {
       </div>
 
       {count > 1 && (
+        <div className="hero-thumb-rail" aria-label="Featured movie slides">
+          {slides.slice(0, 5).map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`hero-thumb${i === index ? " is-active" : ""}`}
+              onClick={() => setIndex(i)}
+              aria-label={`Show ${item.title}`}
+              aria-current={i === index}
+            >
+              <img src={item.backdrop || item.poster} alt="" />
+            </button>
+          ))}
+        </div>
+      )}
+
+      {count > 1 && (
         <>
           <button type="button" className="hero-nav prev" onClick={prev} aria-label="Previous slide">
             <Icon icon={ArrowLeft01Icon} size={24} />
