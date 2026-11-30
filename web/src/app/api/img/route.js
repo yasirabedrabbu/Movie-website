@@ -1,10 +1,18 @@
 import { NextResponse } from "next/server";
 
 // Only these hosts can be proxied (prevents SSRF). Comma-separated env override.
-const ALLOWED = (process.env.IMG_ALLOW_HOSTS || "172.16.50.14")
+const configuredHosts = (process.env.IMG_ALLOW_HOSTS || "172.16.50.14")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
+const mediaHost = (() => {
+  try {
+    return new URL(process.env.MEDIA_BASE_URL || "").hostname;
+  } catch {
+    return "";
+  }
+})();
+const ALLOWED = [...new Set([...configuredHosts, mediaHost].filter(Boolean))];
 
 export async function GET(req) {
   const raw = new URL(req.url).searchParams.get("u");
