@@ -146,7 +146,7 @@ export async function getCategoryTiles() {
       slug: slugify(name),
       name,
       count: list.length,
-      poster: list.find((m) => m.poster)?.poster ?? null,
+      poster: proxyImg(list.find((m) => m.poster)?.poster) ?? null,
     };
   });
 }

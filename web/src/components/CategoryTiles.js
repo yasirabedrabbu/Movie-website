@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Poster from "./Poster";
 
 export default function CategoryTiles({ tiles }) {
   return (
     <div className="tiles">
       {tiles.map((t) => (
         <Link key={t.slug} href={`/category/${t.slug}`} className="tile">
-          {t.poster && <img src={t.poster} alt="" loading="lazy" />}
+          <Poster src={t.poster} alt={`${t.name} category poster`} />
           <span>
             <strong>{t.name}</strong>
             <small className="card-meta">{t.count} movies</small>

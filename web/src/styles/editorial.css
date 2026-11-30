@@ -414,6 +414,17 @@
   font-size: 0.75rem;
 }
 
+.tile .card-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
 .series-detail {
   min-height: 70vh;
   padding-top: calc(var(--header-h) + 3rem);

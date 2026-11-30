@@ -10,17 +10,18 @@ export default function Poster({
   height = 450,
   loading = "lazy",
   className,
+  alt = "",
 }) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
-    return <div className="card-fallback" aria-hidden="true" />;
+    return <div className="card-fallback" aria-label={`${alt} unavailable`} />;
   }
 
   return (
     <img
       src={src}
-      alt=""
+      alt={alt}
       width={width}
       height={height}
       loading={loading}
