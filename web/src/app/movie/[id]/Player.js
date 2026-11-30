@@ -170,6 +170,7 @@ export default function Player({ src, title, subtitles = NO_SUBS, preferredLang 
   const [menu, setMenu] = useState(null);
   const [preview, setPreview] = useState(null);
   const [failed, setFailed] = useState(false);
+  const [pipSupported, setPipSupported] = useState(false);
 
   const [subId, setSubId] = useState(null);
   const [cues, setCues] = useState(NO_CUES);
@@ -177,6 +178,10 @@ export default function Player({ src, title, subtitles = NO_SUBS, preferredLang 
   const [subError, setSubError] = useState("");
   const [subDelay, setSubDelay] = useState(0);
   const [subHtml, setSubHtml] = useState("");
+
+  useEffect(() => {
+    setPipSupported(Boolean(document.pictureInPictureEnabled));
+  }, []);
 
   // Depend on the *content* of the subtitle list, not its identity.
   const subKey = (subtitles || NO_SUBS).join("\n");
@@ -390,6 +395,15 @@ export default function Player({ src, title, subtitles = NO_SUBS, preferredLang 
     if (!el) return;
     if (document.fullscreenElement) document.exitFullscreen();
     else el.requestFullscreen?.();
+  }, []);
+
+  const togglePip = useCallback(async () => {
+    const video = videoRef.current;
+    if (!video || !document.pictureInPictureEnabled) return;
+    try {
+      if (document.pictureInPictureElement) await document.exitPictureInPicture();
+      else await video.requestPictureInPicture();
+    } catch {}
   }, []);
 
   const seekTo = useCallback(
@@ -782,6 +796,11 @@ export default function Player({ src, title, subtitles = NO_SUBS, preferredLang 
             <button type="button" className="pl-btn" onClick={toggleFs} aria-label="Fullscreen">
               <Svg d={isFs ? ICONS.exit : ICONS.full} />
             </button>
+            {pipSupported && (
+              <button type="button" className="pl-btn pl-text" onClick={togglePip} aria-label="Picture in picture">
+                PiP
+              </button>
+            )}
           </div>
         </div>
       </div>

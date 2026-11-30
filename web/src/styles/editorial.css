@@ -290,6 +290,21 @@
   outline: 2px solid var(--accent);
 }
 
+.pl {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.pl-bar {
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  backdrop-filter: blur(12px);
+}
+
+.pl-btn {
+  border-radius: 0 !important;
+}
+
 @media (max-width: 720px) {
   .header-inner {
     flex-wrap: wrap;
