@@ -69,6 +69,16 @@
   border-color: var(--border);
 }
 
+.header-search {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.header-search .search {
+  min-width: 0;
+}
+
 .chip {
   border-radius: 0;
   background: transparent;
@@ -397,10 +407,19 @@
   .header-search {
     order: 4;
     flex-basis: 100%;
+    width: 100%;
+    margin-left: 0;
   }
 
-.theme-toggle {
+  .header-search .search {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .theme-toggle {
     margin-left: auto;
+    min-height: 42px;
+    padding-inline: 14px;
   }
 
   .hero-slider {
