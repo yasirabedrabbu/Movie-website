@@ -6,7 +6,7 @@ export default function MovieCard({ movie }) {
       {movie.poster ? (
         <img
           src={movie.poster}
-          alt=""
+          alt={`${movie.title} poster`}
           loading="lazy"
           decoding="async"
           width="300"
@@ -20,7 +20,9 @@ export default function MovieCard({ movie }) {
       {movie.quality && <span className="badge">{movie.quality}</span>}
       <div className="card-overlay">
         <div className="card-title">{movie.title}</div>
-        <div className="card-meta">{movie.year}</div>
+        <div className="card-meta">
+          {[movie.year, movie.category].filter(Boolean).join(" · ")}
+        </div>
       </div>
     </Link>
   );

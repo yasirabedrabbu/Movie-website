@@ -10,12 +10,8 @@
   box-shadow: none !important;
 }
 
-.hero,
-.hero::before,
-.hero::after,
-.mv-hero,
-.mv-hero::before,
-.mv-hero::after,
+.hero, .hero::before, .hero::after,
+.mv-hero, .mv-hero::before, .mv-hero::after,
 .card-overlay {
   background-image: none !important;
 }
