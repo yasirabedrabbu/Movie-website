@@ -6,7 +6,11 @@ export default function CategoryTiles({ tiles }) {
     <div className="tiles">
       {tiles.map((t) => (
         <Link key={t.slug} href={`/category/${t.slug}`} className="tile">
-          <Poster src={t.poster} alt={`${t.name} category poster`} />
+          <Poster
+            src={t.poster}
+            alt={`${t.name} category poster`}
+            fallback={t.name}
+          />
           <span>
             <strong>{t.name}</strong>
             <small className="card-meta">{t.count} movies</small>

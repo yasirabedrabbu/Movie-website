@@ -11,11 +11,12 @@ export default function Poster({
   loading = "lazy",
   className,
   alt = "",
+  fallback = "Poster unavailable",
 }) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
-    return <div className="card-fallback" aria-label={`${alt} unavailable`} />;
+    return <div className="card-fallback" aria-label={`${alt} unavailable`}>{fallback}</div>;
   }
 
   return (

@@ -180,6 +180,16 @@
   background: var(--surface);
 }
 
+.card-fallback {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .grid {
   grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
   gap: 1rem;
