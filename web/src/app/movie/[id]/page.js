@@ -7,6 +7,7 @@ import Icon from "@/components/Icon";
 import MovieGrid from "@/components/MovieGrid";
 import ShareButton from "@/components/ShareButton";
 import BackButton from "@/components/BackButton";
+import WatchlistButton from "@/components/WatchlistButton";
 import VersionPlayer from "./VersionPlayer";
 import Tabs from "./Tabs";
 import { findMovie, listMovies, proxyImg } from "@/lib/movies";
@@ -339,6 +340,7 @@ async function MovieContent({ params }) {
                   Download
                 </a>
                 <ShareButton title={title} text={`Watch ${title}`} />
+                <WatchlistButton movie={{ id: movie.id, title, poster }} />
                 {vlcSrc && (
                   <a className="btn btn-ghost" href={`vlc://${vlcSrc}`}>
                     Open in VLC

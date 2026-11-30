@@ -7,6 +7,7 @@ const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
 // Stable references so defaults never change identity between renders.
 const NO_SUBS = [];
 const NO_CUES = [];
+const progressKey = (src) => `dhakaflix:progress:${src}`;
 
 const LANGS = {
   eng: "English", hin: "Hindi", ben: "Bengali", tam: "Tamil", tel: "Telugu",
@@ -343,6 +344,23 @@ export default function Player({ src, title, subtitles = NO_SUBS, preferredLang 
 
   useEffect(() => {
     const v = videoRef.current;
+    if (!v || !src || !direct) return;
+    try {
+      const saved = Number(localStorage.getItem(progressKey(src)));
+      if (saved > 10 && saved < (v.duration || Infinity) - 10) v.currentTime = saved;
+    } catch {}
+  }, [src, direct, videoSrc]);
+
+  const saveProgress = useCallback(() => {
+    const v = videoRef.current;
+    if (!v || !src || !Number.isFinite(v.currentTime) || v.currentTime < 10) return;
+    try {
+      localStorage.setItem(progressKey(src), String(Math.floor(v.currentTime)));
+    } catch {}
+  }, [src]);
+
+  useEffect(() => {
+    const v = videoRef.current;
     if (!v) return;
     v.defaultPlaybackRate = rate;
     v.playbackRate = rate;
@@ -563,10 +581,11 @@ export default function Player({ src, title, subtitles = NO_SUBS, preferredLang 
         playsInline
         onClick={toggle}
         onDoubleClick={toggleFs}
-        onTimeUpdate={(e) => {
-          setTime(e.currentTarget.currentTime);
-          syncBuffered();
-        }}
+         onTimeUpdate={(e) => {
+           setTime(e.currentTarget.currentTime);
+           syncBuffered();
+           saveProgress();
+         }}
         onProgress={syncBuffered}
         onLoadedMetadata={(e) => {
           if (direct && Number.isFinite(e.currentTarget.duration)) setNativeDur(e.currentTarget.duration);
@@ -591,7 +610,10 @@ export default function Player({ src, title, subtitles = NO_SUBS, preferredLang 
           setPlaying(true);
         }}
         onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+         onEnded={() => {
+           setPlaying(false);
+           try { localStorage.removeItem(progressKey(src)); } catch {}
+         }}
         onError={onError}
       />
 
