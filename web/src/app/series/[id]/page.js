@@ -4,6 +4,8 @@ import Footer from "@/components/Footer";
 import Player from "@/app/movie/[id]/Player";
 import { findSeries } from "@/lib/series";
 
+export const instant = false;
+
 export default async function SeriesDetailPage({ params }) {
   const { id } = await params;
   const show = await findSeries(id);
